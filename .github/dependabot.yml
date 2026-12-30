@@ -4,7 +4,7 @@ updates:
     directory: /
     target-branch: DEV
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -14,19 +14,19 @@ updates:
     directory: /
     target-branch: DEV
     schedule:
-      interval: weekly
+      interval: monthly
 
   - package-ecosystem: docker-compose
     directories: ['/', '/deploy/dev', '/deploy/caddy']
     target-branch: DEV
     schedule:
-      interval: weekly
+      interval: monthly
 
   - package-ecosystem: github-actions
     directory: /
     target-branch: DEV
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns: ['*']
