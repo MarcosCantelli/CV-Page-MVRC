@@ -53,7 +53,7 @@ jobs:
        github.event.comment.author_association == 'OWNER' &&
        startsWith(github.event.comment.body, '/approve'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     environment:
       name: production
       url: https://mvrc.com.br
@@ -108,6 +108,14 @@ jobs:
             deploy/scripts
           sparse-checkout-cone-mode: false
 
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: 100.109.164.118
+
       - name: Copy compose file and deploy script
         uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
@@ -130,6 +138,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           fingerprint: ${{ secrets.VPS_HOST_FINGERPRINT }}
           envs: TAG
+          command_timeout: 30m
           script: bash /opt/cv-page-mvrc/deploy/scripts/deploy.sh /opt/cv-page-mvrc "$TAG" http://127.0.0.1:4321/healthz
 
       - name: Public health check
